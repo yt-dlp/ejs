@@ -55,24 +55,22 @@ started = time.time()
 
 for test in tests:
     player = test["player"]
+    challenge_requests = []
+    expected = {}
 
-    expected = {
-        transform(test[challenge_type][0]["input"]): transform(
-            test[challenge_type][0]["expected"]
-        )
-        for challenge_type, transform in (("n", str), ("sig", hex_to_sig))
-    }
+    for challenge_type in ("n", "sig"):
+        if challenge_type not in test:
+            continue
+        inp = test[challenge_type][0]["input"]
+        exp = test[challenge_type][0]["expected"]
+        if challenge_type == "sig":
+            inp = hex_to_sig(inp)
+            exp = hex_to_sig(exp)
+        challenge_requests.append({"type": challenge_type, "challenges": [inp]})
+        expected[inp] = exp
 
-    challenge_requests = [
-        {
-            "type": challenge_type,
-            "challenges": [transform(test[challenge_type][0]["input"])],
-        }
-        for challenge_type, transform in (("n", str), ("sig", hex_to_sig))
-    ]
-
-    variants = test.get("variants", DEFAULT_VARIANTS)
     # quickjs is quite slow so only test the yt-dlp default (or first) variant from each test
+    variants = test.get("variants", DEFAULT_VARIANTS)
     variant = next((v for v in variants if v in DEFAULT_VARIANTS), variants[0])
     identifier = f"{player}-{variant}"
     padding = "." * (30 - len(identifier))
@@ -125,12 +123,13 @@ for test in tests:
             if response["type"] == "error":
                 raise FailedTest(response["error"])
             for challenge, result in response["data"].items():
-                if result != expected[challenge]:
-                    if result and len(result) > 30:
-                        wrong_result = sig_to_hex(result)
-                    else:
-                        wrong_result = result
-                    raise FailedTest(f"wrong result: {wrong_result}")
+                exp = expected[challenge]
+                if result != exp:
+                    got = result
+                    if len(exp) > 30:
+                        got = got and sig_to_hex(got)
+                        exp = sig_to_hex(exp)
+                    raise FailedTest(f"expected {exp!r}, got {got!r}")
 
         print(f"{identifier} {padding} PASS")
         passed.append(identifier)
