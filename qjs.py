@@ -140,7 +140,7 @@ for test in tests:
         failed[identifier] = str(failure)
 
 print(f"elapsed: {round(time.time() - started, 2)}s")
-print(f"tested:  {total}")
+print(f"tested:  {len(passed) + len(failed)}")
 print(f"passed:  {len(passed)}")
 print(f"failed:  {len(failed)}")
 
