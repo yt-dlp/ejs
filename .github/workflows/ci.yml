@@ -639,14 +639,31 @@ jobs:
           node --test
 
   quickjs_tests:
-    name: Run QuickJS tests
+    name: Run QJS tests (${{ matrix.name }} ${{ matrix.version }})
     needs: [prepare]
     permissions:
       contents: read
     runs-on: ubuntu-latest
-    env:
-      QJS_VERSION: '2025-04-26'  # Earliest version with rope strings
-      QJS_SHA256SUM: a22fc230ddc6f971065f5f0b07dd20d961827a09dddf8a202f5c1aa90b97fb35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: quickjs
+            version: "2025-04-26"  # Earliest version with rope strings
+            url: https://bellard.org/quickjs/binary_releases/quickjs-linux-x86_64-2025-04-26.zip
+            sha256sum: a22fc230ddc6f971065f5f0b07dd20d961827a09dddf8a202f5c1aa90b97fb35
+          - name: quickjs
+            version: "2026-06-04"  # Latest
+            url: https://bellard.org/quickjs/binary_releases/quickjs-linux-x86_64-2026-06-04.zip
+            sha256sum: d98289c8ec9580eb206575c52c76693bc0fd6ce04ffac2dbd4f518b62a774938
+          - name: quickjs-ng
+            version: "0.12.0"  # Earliest version with rope strings
+            url: https://github.com/quickjs-ng/quickjs/releases/download/v0.18.0/qjs-linux-x86_64
+            sha256sum: 30fbd0b6434b03d2955cfacf7715a15793ae5fb39a115090e042285f5b07a421
+          - name: quickjs-ng
+            version: "0.18.0"  # Latest
+            url: https://github.com/quickjs-ng/quickjs/releases/download/v0.18.0/qjs-linux-x86_64
+            sha256sum: 6e4e46849f6450a0afc572b8d10a0178d70040314f39669ca98ca8e95f114648
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -659,12 +676,19 @@ jobs:
 
       - name: Install QuickJS
         env:
-          QJS_ZIP: ${{ format('quickjs-linux-x86_64-{0}.zip', env.QJS_VERSION) }}
+          QJS_NAME: ${{ matrix.name }}
+          QJS_URL: ${{ matrix.url }}
+          QJS_SHA256SUM: ${{ matrix.sha256sum }}
         run: |
-          curl -fLO "https://bellard.org/quickjs/binary_releases/${QJS_ZIP}"
-          printf '%s  %s' "${QJS_SHA256SUM}" "${QJS_ZIP}" | sha256sum -c -
-          unzip "${QJS_ZIP}" qjs
+          curl -fL "${QJS_URL}" -o "${QJS_NAME}"
+          printf '%s  %s' "${QJS_SHA256SUM}" "${QJS_NAME}" | sha256sum -c -
+          if [[ "${QJS_NAME}" == "quickjs" ]]; then
+            unzip "${QJS_NAME}" qjs
+          else
+            mv "${QJS_NAME}" qjs
+          fi
           sudo install qjs /usr/local/bin/qjs
+          rm -f qjs "${QJS_NAME}"
 
       - name: Download JS bundles
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
