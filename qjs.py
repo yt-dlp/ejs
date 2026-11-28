@@ -92,7 +92,9 @@ for test in tests:
           }}
           return result;
         }}
-        function structuredClone(x) {{ return JSON.parse(JSON.stringify(x)); }}
+        if (typeof structuredClone !== "function") {{
+          function structuredClone(x) {{ return JSON.parse(JSON.stringify(x)); }}
+        }}
         {core_js_code}
         console.log(JSON.stringify(jsc.default({json.dumps(data)})));
         """)
