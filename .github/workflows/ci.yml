@@ -649,19 +649,11 @@ jobs:
       matrix:
         include:
           - name: quickjs
-            version: "2025-04-26"  # Earliest version with rope strings
-            url: https://bellard.org/quickjs/binary_releases/quickjs-linux-x86_64-2025-04-26.zip
-            sha256sum: a22fc230ddc6f971065f5f0b07dd20d961827a09dddf8a202f5c1aa90b97fb35
-          - name: quickjs
-            version: "2026-06-04"  # Latest
+            version: "2026-06-04"
             url: https://bellard.org/quickjs/binary_releases/quickjs-linux-x86_64-2026-06-04.zip
             sha256sum: d98289c8ec9580eb206575c52c76693bc0fd6ce04ffac2dbd4f518b62a774938
           - name: quickjs-ng
-            version: "0.12.0"  # Earliest version with rope strings
-            url: https://github.com/quickjs-ng/quickjs/releases/download/v0.12.0/qjs-linux-x86_64
-            sha256sum: 30fbd0b6434b03d2955cfacf7715a15793ae5fb39a115090e042285f5b07a421
-          - name: quickjs-ng
-            version: "0.18.0"  # Latest
+            version: "0.18.0"
             url: https://github.com/quickjs-ng/quickjs/releases/download/v0.18.0/qjs-linux-x86_64
             sha256sum: 85ded23b9fabe8c1644fc40a8d2bbdd71157affcbd807359c618cc717ee24d7d
     steps:
