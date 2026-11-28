@@ -5,6 +5,7 @@ import pathlib
 import shutil
 import subprocess
 import sys
+import time
 
 QJS = shutil.which("qjs")
 
@@ -50,6 +51,7 @@ with tests_path.open("rb") as f:
 
 passed = []
 failed = {}
+started = time.time()
 
 for test in tests:
     player = test["player"]
@@ -137,9 +139,10 @@ for test in tests:
         print(f"{identifier} {padding} FAIL")
         failed[identifier] = str(failure)
 
-print(f"tested: {len(passed) + len(failed)}")
-print(f"passed: {len(passed)}")
-print(f"failed: {len(failed)}")
+print(f"elapsed: {round(time.time() - started, 2)}s")
+print(f"tested:  {total}")
+print(f"passed:  {len(passed)}")
+print(f"failed:  {len(failed)}")
 
 if failed:
     print(json.dumps(failed, indent=2))
