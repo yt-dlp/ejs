@@ -34,6 +34,14 @@ dependencies = []
 dev = [
     "ruff>=0.14.1",
 ]
+build = [
+    "build",
+    "hatchling>=1.27.0",
+    "hatch-vcs",
+]
+pip = [
+    "pip",
+]
 
 [project.urls]
 Documentation = "https://github.com/yt-dlp/ejs#readme"
