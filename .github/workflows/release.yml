@@ -33,11 +33,12 @@ jobs:
 
       - name: Install Python requirements
         run: |
-          python -m pip install -U build
+          python -m pip install -U --require-hashes -r "requirements/pip.txt"
+          python -m pip install -U --require-hashes -r "requirements/build.txt"
 
       - name: Build Python artifacts
         run: |
-          python -m build
+          python -m build --no-isolation .
 
       - name: Upload Python artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
