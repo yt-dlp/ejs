@@ -50,6 +50,7 @@ jobs:
 
       - name: Build JavaScript artifacts
         run: |
+          source .venv/bin/activate
           deno install --frozen
           deno task bundle
 
