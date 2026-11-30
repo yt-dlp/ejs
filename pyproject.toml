@@ -39,6 +39,9 @@ build = [
     "hatchling>=1.27.0",
     "hatch-vcs",
 ]
+deno = [
+    "deno>=2.9.8",
+]
 pip = [
     "pip",
 ]
