@@ -48,7 +48,7 @@ const all = withExcept<Variant>(playerVariants.map((x) => x[0]));
 const regular = withExcept(all.filter((v) => !v.endsWith("tcl")));
 const tcl = withExcept(all.filter((v) => v.endsWith("tcl")));
 
-// Limit tests to the last 8 player IDs (with 2 STS per ID) to avoid OOM issues
+// Limit tests to the last 8 player IDs with a unique STS (not counting suffix) to avoid OOM issues
 export const tests: {
   player: string;
   variants?: Variant[];
