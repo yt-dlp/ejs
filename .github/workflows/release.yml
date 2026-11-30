@@ -28,12 +28,15 @@ jobs:
 
       - name: Install Python requirements
         run: |
+          python -m venv --clear .venv
+          source .venv/bin/activate
           python -m pip install -U --require-hashes -r "requirements/pip.txt"
           python -m pip install -U --require-hashes -r "requirements/build.txt"
           python -m pip install -U --require-hashes -r "requirements/deno.txt"
 
       - name: Build Python artifacts
         run: |
+          source .venv/bin/activate
           python -m build --no-isolation .
 
       - name: Upload Python artifacts
