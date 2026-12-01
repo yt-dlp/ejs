@@ -34,6 +34,17 @@ dependencies = []
 dev = [
     "ruff>=0.14.1",
 ]
+build = [
+    "build",
+    "hatchling>=1.27.0",
+    "hatch-vcs",
+]
+deno = [
+    "deno>=2.9.8",
+]
+pip = [
+    "pip",
+]
 
 [project.urls]
 Documentation = "https://github.com/yt-dlp/ejs#readme"
@@ -87,3 +98,10 @@ force-single-line = true
 
 [tool.ruff.lint.flake8-tidy-imports]
 ban-relative-imports = "all"
+
+[tool.uv]
+exclude-newer = "7 days"
+
+[tool.uv.exclude-newer-package]
+pip = false
+uv = false

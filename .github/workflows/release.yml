@@ -21,11 +21,6 @@ jobs:
           fetch-depth: 0  # Needed for hatch-vcs versioning
           persist-credentials: false
 
-      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed  # v2.0.5
-        with:
-          deno-version: fe7ed012d92c642fd8e5607ac5a45d517538b5c5  # v2.9.8
-          cache: false
-
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.14"
@@ -33,11 +28,16 @@ jobs:
 
       - name: Install Python requirements
         run: |
-          python -m pip install -U build
+          python -m venv --clear .venv
+          source .venv/bin/activate
+          python -m pip install -U --require-hashes -r "requirements/pip.txt"
+          python -m pip install -U --require-hashes -r "requirements/build.txt"
+          python -m pip install -U --require-hashes -r "requirements/deno.txt"
 
       - name: Build Python artifacts
         run: |
-          python -m build
+          source .venv/bin/activate
+          python -m build --no-isolation .
 
       - name: Upload Python artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
@@ -50,6 +50,7 @@ jobs:
 
       - name: Build JavaScript artifacts
         run: |
+          source .venv/bin/activate
           deno install --frozen
           deno task bundle
 
