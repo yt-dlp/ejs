@@ -266,7 +266,7 @@ export const tests: {
     ],
   },
   {
-    // 20790001
+    // 20790001 (*tcl)
     player: "3661b2b3",
     variants: tcl,
     n: [{ input: "rYKKd90cGmViBQaX", expected: "40yTxc5suauj" }],
