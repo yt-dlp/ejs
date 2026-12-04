@@ -14,7 +14,7 @@ if not QJS:
     sys.exit(1)
 
 # TODO @everyone: Keep this in sync with yt-dlp (yt_dlp/extractor/youtube/_video.py)
-DEFAULT_VARIANTS = ["tv", "tv_tcl"]
+DEFAULT_VARIANTS = ["tv", "tcl"]
 
 
 class FailedTest(Exception):
