@@ -3,7 +3,7 @@
   "specifiers": {
     "npm:@types/bun@1.4.5": "1.4.5",
     "npm:@types/deno@2.7.0": "2.7.0",
-    "npm:@types/node@26.6.6": "26.6.6",
+    "npm:@types/node@26.6.11": "26.6.11",
     "npm:astring@1.9.0": "1.9.0",
     "npm:esbuild@0.28.2": "0.28.2",
     "npm:globals@17.14.0": "17.14.0",
@@ -341,8 +341,8 @@
     "@types/deno@2.7.0": {
       "integrity": "sha512-Y6fWcV8KpYeO3Lik/RiYnUxtr/LWqoeACciU0CA+dr1U/45tGgaX3HWQQAPCNN53raN4Rr4Fht4y6qsUH57fDA=="
     },
-    "@types/node@26.6.6": {
-      "integrity": "sha512-MzQj+8Kx3XI40OmUAE6Qoh58ZMNstNNMwn2nfd3qWsfe7nDNSqJNzes4njhz6AHwrSHOffSLwXU6yb474Q4aog==",
+    "@types/node@26.6.11": {
+      "integrity": "sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==",
       "dependencies": [
         "undici-types"
       ]
@@ -462,7 +462,7 @@
       "dependencies": [
         "npm:@types/bun@1.4.5",
         "npm:@types/deno@2.7.0",
-        "npm:@types/node@26.6.6",
+        "npm:@types/node@26.6.11",
         "npm:astring@1.9.0",
         "npm:esbuild@0.28.2",
         "npm:globals@17.14.0",
