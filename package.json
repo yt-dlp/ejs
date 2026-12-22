@@ -16,11 +16,11 @@
   },
   "devDependencies": {
     "@types/bun": "1.4.5",
-    "@types/deno": "2.7.0",
+    "@types/deno": "2.7.1",
     "@types/node": "26.6.12",
     "esbuild": "0.28.2",
     "globals": "17.15.0",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0"
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0"
   }
 }
